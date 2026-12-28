@@ -2,6 +2,12 @@
 
 Versions describe the Afterglow documentation. The bootloader and driver projects use independent version numbers.
 
+## [1.0.1](releases/v1.0.1.md) · 2026-12-28
+
+- Identified the Realtek ALC235 and layout 29 from the archived Codec-Info report.
+- Added the earlier MacBookPro16,4, NVMeFix and AX201 records with their verification limits.
+- Updated both language editions. No boot changes.
+
 ## [1.0.0](releases/v1.0.0.md) · 2026-12-28
 
 ### Added

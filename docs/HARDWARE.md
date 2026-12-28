@@ -16,7 +16,7 @@ The installed memory differs from the original Polish SKU. The rows below distin
 | Internal drive | 512 GB class NVMe PCIe 3.0 ×4 | MSI interface specification, 512.1 GB physical disk observed |
 | Disk at test time | GPT, 121.6 MB EFI System Partition, 381.3 GB Windows partition, 130.7 GB APFS container | Rounded disk inventory. No fixed device names assumed |
 | System | macOS Tahoe 26.6.2, build 25G83, x86_64, Windows on the same drive | Boot and system reports |
-| Presented model | MacBook Pro, 16-inch, 2019 | macOS model label only |
+| Presented model | MacBook Pro, 16-inch, 2019 | Earlier OpenCore config used `MacBookPro16,4`. The desktop capture confirms the marketing label |
 
 ## Display, input and connectivity
 
@@ -30,6 +30,7 @@ The installed memory differs from the original Polish SKU. The rows below distin
 | Touchpad | ELAN `04f3:30aa`, I²C HID precision touchpad, ACPI node `TPD0` |
 | Keyboard | Internal keyboard, SteelSeries KLC in the USB map. Per-key RGB listed by MSI, lighting control unverified |
 | Camera | Integrated USB webcam, factory rating 720p at 30 fps |
+| Audio codec | Realtek ALC235 (`10ec:0235`), revision `0x00100002`, layout 29 in the September Codec-Info report. Controller field `1462:12f1` |
 | Sound | Two 2 W speakers, microphone input and headphone output. HDAUniversal exposes stereo input and output at 48 kHz |
 | Digital audio | NullMoth exposes an eight-channel HDMI/DP device. Playback through the TV remains unverified |
 
@@ -43,7 +44,7 @@ The installed memory differs from the original Polish SKU. The rows below distin
 
 ## Verification gaps
 
-Exact SSD part number, current RAM module layout, audio codec, firmware revision and panel colour calibration require a fresh inventory. The factory configuration alone cannot establish those details. For a privacy-conscious local check, review the following filtered output before sharing it.
+Exact SSD part number, current RAM module layout, firmware revision and panel colour calibration require a fresh inventory. The factory configuration alone cannot establish those details. For a privacy-conscious local check, review the following filtered output before sharing it.
 
 ```sh
 sysctl -n machdep.cpu.brand_string

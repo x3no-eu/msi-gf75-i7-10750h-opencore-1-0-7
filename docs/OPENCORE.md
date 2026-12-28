@@ -23,6 +23,10 @@ A boot test on this machine once entered Windows directly because the USB fallba
 | External graphics | HDMI is wired to the discrete GPU | NullMoth 3.1 installed in macOS. NVRMFB, NVRM, NVAccel, NVRMAGDC and NMXAudio appeared in the loaded extension list |
 | Windows volume | NTFS data accessible from macOS | Separate macFUSE and NTFS-3G installation with a local startup job. Never write to a hibernated Windows volume |
 
+## Earlier configuration records
+
+The archived OpenCore configuration identifies the system as `MacBookPro16,4` and lists NVMeFix 1.1.2. The September audio probe matched Realtek ALC235 with layout 29. An earlier Bluetooth trace located the Intel AX201 on HS04 and showed IntelBluetoothFirmware, IntelBTPatcher and BlueToolFixup. USB mapping changed later, so confirm the port assignment before reusing it. The model identifier is shared across machines. Individual platform credentials are excluded.
+
 ## Experimental graphics and security
 
 The NVIDIA test used a manually installed driver and firmware. macOS reported Metal 4 via the driver. This reflects the exposed API level, with game compatibility, sustained performance and cross-GPU rendering still unverified. Intel handles the panel.

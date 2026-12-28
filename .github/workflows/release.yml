@@ -1,8 +1,8 @@
-name: Publish Afterglow v1.0.0
+name: Publish Afterglow v1.0.1
 on:
   push:
     branches: [main]
-    paths: ['releases/v1.0.0.md']
+    paths: ['releases/v1.0.1.md']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,11 +18,11 @@ jobs:
         run: |
           set -eu
           python3 scripts/check.py
-          git archive --format=zip --prefix=GF75-Afterglow-1.0.0/ -o GF75-Afterglow-1.0.0-docs.zip HEAD -- README.md CHANGELOG.md docs releases/v1.0.0.md scripts/check.py
-          sha256sum GF75-Afterglow-1.0.0-docs.zip > SHA256SUMS
+          git archive --format=zip --prefix=GF75-Afterglow-1.0.1/ -o GF75-Afterglow-1.0.1-docs.zip HEAD -- README.md CHANGELOG.md docs releases scripts/check.py
+          sha256sum GF75-Afterglow-1.0.1-docs.zip > SHA256SUMS
       - name: Publish once
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.0.0 GF75-Afterglow-1.0.0-docs.zip SHA256SUMS --target "$GITHUB_SHA" --title "GF75 Afterglow 1.0.0 · Tahoe at 144 Hz" --notes-file releases/v1.0.0.md
+          if gh release view v1.0.1 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.1 GF75-Afterglow-1.0.1-docs.zip SHA256SUMS --target "$GITHUB_SHA" --title "GF75 Afterglow 1.0.1 · Tahoe · Hardware inventory" --notes-file releases/v1.0.1.md

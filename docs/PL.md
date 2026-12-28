@@ -17,6 +17,7 @@ Na tym laptopie pracują dwa układy graficzne. **Intel UHD 630 obsługuje matry
 | Matryca | AUO B173HAN04.9, 17,3″, Full HD, 144 Hz |
 | Łączność | Intel AX201, Bluetooth, LAN ze sterownikiem RealtekRTL8111 |
 | Porty | 3 × USB-A, USB-C, HDMI, RJ45, wejście mikrofonowe i wyjście słuchawkowe |
+| Audio | Realtek ALC235, układ 29 w raporcie Codec-Info, HDAUniversal 1.0.18 |
 | Urządzenia | Gładzik ELAN I²C, klawiatura z podświetleniem, kamera HD, dwa głośniki 2 W |
 | Zasilanie | Fabrycznie 51 Wh oraz zasilacz 180 W. Akumulator w tym egzemplarzu nie trzyma ładunku |
 
@@ -36,4 +37,4 @@ Podłączenie HDMI po zalogowaniu może skończyć się czarnym ekranem lub wylo
 
 ChatGPT i Brave nie wyświetlają skutecznej prośby o dostęp do mikrofonu. [Zrzut ustawień i przebieg testów](TESTS.md) pokazują stan systemu. Przyczyna pozostaje otwarta. AirDrop jest poza zakresem obsługi używanego sterownika Wi-Fi, a Uniwersalne sterowanie czeka na potwierdzenie.
 
-**Wydanie 1.0.0 zawiera dokumentację i zrzuty ekranu.** Sterowniki grafiki i audio są zainstalowane również w macOS. Sama kopia EFI nie odtworzyłaby tej konfiguracji. Eksperymentalna instalacja ma obniżony poziom ochrony systemu. Przed zmianami zachowaj prywatną kopię całej partycji EFI i sprawdzony nośnik ratunkowy.
+**Wydanie 1.0.1 zawiera dokumentację i zrzuty ekranu.** Sterowniki grafiki i audio są zainstalowane również w macOS. Sama kopia EFI nie odtworzyłaby tej konfiguracji. Eksperymentalna instalacja ma obniżony poziom ochrony systemu. Przed zmianami zachowaj prywatną kopię całej partycji EFI i sprawdzony nośnik ratunkowy.

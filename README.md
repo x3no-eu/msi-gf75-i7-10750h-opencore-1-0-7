@@ -4,7 +4,7 @@
 
 **MSI GF75 Thin 10UEK-038XPL** · macOS Tahoe 26.6.2 (25G83) · Windows dual boot
 
-[Polski](docs/PL.md) **·** [Hardware](docs/HARDWARE.md) **·** [OpenCore notes](docs/OPENCORE.md) **·** [Test log](docs/TESTS.md) **·** [Changelog](CHANGELOG.md) **·** [Release notes](releases/v1.0.0.md)
+[Polski](docs/PL.md) **·** [Hardware](docs/HARDWARE.md) **·** [OpenCore notes](docs/OPENCORE.md) **·** [Test log](docs/TESTS.md) **·** [Changelog](CHANGELOG.md) **·** [Release notes](releases/v1.0.1.md)
 
 This GF75 drives its **144 Hz internal panel from Intel UHD 630** and a **1080p60 TV from the RTX 3060 Laptop GPU**. The most useful discovery was the order of operations. Switch on the TV, select its HDMI input and connect the cable **before powering on the laptop**. Connecting it after login can leave the TV black or interrupt the macOS session.
 
@@ -13,7 +13,7 @@ This GF75 drives its **144 Hz internal panel from Intel UHD 630** and a **1080p6
 *Captured on this MSI at 1920 × 1080. The MacBook Pro label comes from the system identity presented to macOS. Serial, location and a desktop folder were removed.*
 
 > [!IMPORTANT]
-> **v1.0.0 is a documentation release.** It contains the hardware inventory, test results, images and configuration notes. It does not include a bootable EFI, Windows loader, Apple identifiers or third-party driver binaries. The NVIDIA experiment runs with reduced platform protections. Read the [security and recovery notes](docs/OPENCORE.md) before considering a similar setup.
+> **v1.0.1 is a documentation release.** It contains the hardware inventory, test results, images and configuration notes. It does not include a bootable EFI, Windows loader, Apple identifiers or third-party driver binaries. The NVIDIA experiment runs with reduced platform protections. Read the [security and recovery notes](docs/OPENCORE.md) before considering a similar setup.
 
 ## Compatibility
 
@@ -25,7 +25,7 @@ This GF75 drives its **144 Hz internal panel from Intel UHD 630** and a **1080p6
 | USB | 🟢 Working | Three Type-A ports, reversible Type-C data, internal devices |
 | Input | 🟢 Working | Keyboard and ELAN I²C trackpad |
 | Camera | 🟢 Working | Integrated webcam and FaceTime video |
-| Audio | 🟢 Working | Playback and a saved QuickTime microphone recording |
+| Audio | 🟢 Working | Realtek ALC235 playback and a saved QuickTime microphone recording |
 | Wi-Fi / Bluetooth | 🟢 Working | Intel wireless stack and Bluetooth |
 | Continuity | 🟢 Working | Brave Handoff, clipboard from M1 to MSI, M1 screen received on MSI |
 | Ethernet | 🟡 Limited test | DHCP at 100 Mb/s full duplex, gigabit pending |
