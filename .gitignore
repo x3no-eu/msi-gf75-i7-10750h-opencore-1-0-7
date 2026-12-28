@@ -1,0 +1,23 @@
+# Local EFI and recovery media
+EFI/
+BOOT/
+Microsoft/
+*.efi
+*.aml
+*.kext/
+*.zip
+*.dmg
+*.rom
+*.bin
+*.icns
+*.plist
+*.nvram
+*.log
+*.ioreg
+*.panic
+*.ips
+*.dSYM/
+.DS_Store
+.env*
+private/
+raw/
