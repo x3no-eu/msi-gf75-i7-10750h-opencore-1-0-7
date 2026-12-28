@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage a private OpenCore tree for review. Only --publish contacts GitHub."""
+"""Stage a private OpenCore tree for review. Only explicit release or rename options contact GitHub."""
 import argparse
 import hashlib
 import pathlib

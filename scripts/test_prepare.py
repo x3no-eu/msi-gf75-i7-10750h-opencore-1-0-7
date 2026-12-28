@@ -37,5 +37,5 @@ class TestStage(unittest.TestCase):
 
     def test_missing_driver(self):
         (self.src / "OC/Drivers/OpenRuntime.efi").unlink()
-        with self.assertRaises(OSError):
+        with self.assertRaisesRegex(ValueError, "Missing or external file: OpenRuntime.efi"):
             stage(self.src,self.root)
