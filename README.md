@@ -55,3 +55,9 @@ Brave reported different active GPUs when the primary display changed. This obse
 - Open an issue with the build, changed component and reproduction steps. Remove serial numbers, UUIDs, network addresses and account information first.
 
 Independent community build. Thanks to [Acidanthera](https://github.com/acidanthera/OpenCorePkg), [WhateverGreen](https://github.com/acidanthera/WhateverGreen), [USBToolBox](https://github.com/USBToolBox/tool), [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C), [OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm), [Mieze](https://github.com/Mieze/RTL8111_driver_for_OS_X) and [NullMoth](https://github.com/nullmoth/nvidia-macos-driver).
+
+## Preparing a local EFI copy
+
+Run `python3 scripts/prepare_efi.py` on macOS with Python 3.9+ to stage a private ZIP from `~/EFI`. The default path is read-only. The script selects enabled components, excludes the Microsoft directory, removes standard platform credentials and rejects several unsafe configurations. Inspect every file manually for remaining private data and redistribution restrictions. Verify the fallback loader, validate with matching ocvalidate and test privately on USB using your own platform values. The checks use synthetic files and cannot verify bootability.
+
+The project owner's optional `--rename-only` and `--publish` flags use authenticated GitHub CLI and are restricted to this repository ID. Publication requires an interactive review. Never submit an unsanitized EFI to a public issue or branch.
