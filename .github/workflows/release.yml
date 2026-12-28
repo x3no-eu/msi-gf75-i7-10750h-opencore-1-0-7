@@ -1,0 +1,28 @@
+name: Publish Afterglow v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['releases/v1.0.0.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate links and package reviewed files
+        run: |
+          set -eu
+          python3 scripts/check.py
+          git archive --format=zip --prefix=GF75-Afterglow-1.0.0/ -o GF75-Afterglow-1.0.0-docs.zip HEAD -- README.md CHANGELOG.md docs releases/v1.0.0.md scripts/check.py
+          sha256sum GF75-Afterglow-1.0.0-docs.zip > SHA256SUMS
+      - name: Publish once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.0 GF75-Afterglow-1.0.0-docs.zip SHA256SUMS --target "$GITHUB_SHA" --title "GF75 Afterglow 1.0.0 · Tahoe at 144 Hz" --notes-file releases/v1.0.0.md
